@@ -1,7 +1,7 @@
 import userModel from "../models/userModel.js"
 import transactionModel from "../models/transactionModel.js"
 import razorpay from 'razorpay';
-import bcrypt from 'bcrypt'
+import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 import stripe from "stripe";
 
@@ -276,7 +276,7 @@ const paymentStripe = async (req, res) => {
             line_items: line_items,
             mode: 'payment',
         })
-        
+
         res.json({ success: true, session_url: session.url });
 
     } catch (error) {
@@ -320,3 +320,4 @@ const verifyStripe = async (req, res) => {
 
 
 export { registerUser, loginUser, userCredits, paymentRazorpay, verifyRazorpay, paymentStripe, verifyStripe }
+
