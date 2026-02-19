@@ -12,7 +12,7 @@ await connectDB()
 
 // Intialize Middlewares
 app.use(express.json())
-app.use(cors().origin('*'))
+app.use(cors())
 
 // API routes
 app.use('/api/user',userRouter)
